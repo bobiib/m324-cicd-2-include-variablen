@@ -1,0 +1,22 @@
+name: Aufgabe 5 - Pipeline mit Deployment
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$GITHUB_JOB"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$GITHUB_JOB"
+
+  deployment:
+    needs: test
+    if: github.ref_name == 'deployment'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$GITHUB_JOB"
